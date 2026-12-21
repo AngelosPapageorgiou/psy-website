@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_head, section_head %}
+{% if kind == 'psychotherapeia' %}
+  {% set page_title = "Ψυχοθεραπεία" %}
+  {% set lead = "Ατομικά, ως ζευγάρι, ως οικογένεια, σε ομάδα ή online. Στην πρώτη συνάντηση βλέπουμε μαζί ποιο πλαίσιο ταιριάζει σε εσάς." %}
+{% else %}
+  {% set page_title = "Υπηρεσίες" %}
+  {% set lead = "Θέματα για τα οποία οι άνθρωποι ζητούν βοήθεια. Αν αυτό που σας απασχολεί δεν είναι εδώ, μπορούμε να το συζητήσουμε." %}
+{% endif %}
+{% set page_description = lead %}
+{% block main %}
+{{ page_head(page_title, lead, [], root, site) }}
+<section class="sec">
+  <div class="wrap">
+    <ul class="topics topics-list">
+      {% for t in coll[kind] %}
+      <li>
+        <a href="{{ root }}{{ t.path }}">
+          <span class="topic-ico">{{ icon(t.icon) }}</span>
+          <span class="topic-title">{{ t.title }}</span>
+          <span class="topic-text">{{ t.summary }}</span>
+          <span class="topic-more">Μάθετε περισσότερα</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+<section class="cta-strip">
+  <div class="wrap cta-in">
+    <p>{{ data.cta.text }}</p>
+    <a class="btn btn-line" href="{{ root }}epikoinonia.html">{{ data.cta.button }}</a>
+  </div>
+</section>
+{% endblock %}

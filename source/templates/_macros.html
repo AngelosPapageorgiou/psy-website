@@ -1,0 +1,43 @@
+{# Κεντραρισμένος τίτλος ενότητας: μικρή ετικέτα, τίτλος, γραμμή #}
+{% macro section_head(label, title, sub=None, tag='h2') %}
+<header class="sec-head">
+  {% if label %}<p class="eyebrow">{{ label }}</p>{% endif %}
+  <{{ tag }}>{{ title }}</{{ tag }}>
+  <span class="rule" aria-hidden="true"></span>
+  {% if sub %}<p class="sec-sub">{{ sub }}</p>{% endif %}
+</header>
+{% endmacro %}
+
+{# Ζώνη τίτλου για τις εσωτερικές σελίδες #}
+{% macro page_hero(title, lead=None, crumbs=[], root='', site=None) %}
+<section class="page-hero" style="background-image:url('{{ root }}assets/img/{{ site.photos.hero }}')">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Διαδρομή">
+      <a href="{{ url('index.html') }}">Αρχική</a>
+      {% for href, label in crumbs %}<span aria-hidden="true">/</span><a href="{{ url(href) }}">{{ label }}</a>{% endfor %}
+    </nav>
+    <h1>{{ title }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V32C240 4 480 0 720 22s480 38 720 6V60z"/></svg>
+</section>
+{% endmacro %}
+
+{# Παλιό όνομα, για τις σελίδες που το χρησιμοποιούν #}
+{% macro page_head(title, lead=None, crumbs=[], root='', site=None) %}{{ page_hero(title, lead, crumbs, root, site) }}{% endmacro %}
+
+{% macro aside_cta(site, root='') %}
+<div class="cta-card">
+  <h2>Κλείστε ραντεβού</h2>
+  <p>Τηλεφωνήστε ή στείλτε μήνυμα και θα σας απαντήσω το συντομότερο.</p>
+  <a class="cta-phone" href="tel:{{ site.phone_href }}">{{ icon('phone', 'ico') }}{{ site.phone }}</a>
+  <a class="btn" href="{{ url('epikoinonia.html') }}">Στείλτε μήνυμα</a>
+  <p class="cta-small">Στο γραφείο {{ site.area_phrase }} ή online.</p>
+</div>
+{% endmacro %}
+
+{# Φωτογραφία ή πλαίσιο-θέση #}
+{% macro photo(site, root, file, alt, cls='') %}
+{% if file %}<figure class="photo {{ cls }}"><img src="{{ root }}assets/img/{{ file }}" alt="{{ alt }}" loading="lazy"></figure>
+{% else %}<figure class="photo photo-slot {{ cls }}" aria-label="Θέση φωτογραφίας">{{ icon('user', 'slot-ico') }}<span>Φωτογραφία</span></figure>{% endif %}
+{% endmacro %}

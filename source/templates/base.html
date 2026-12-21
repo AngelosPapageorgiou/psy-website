@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+<meta charset="utf-8">
+{% block base %}{% endblock %}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set full_title = (page_title ~ " | " ~ site.name) if page_title else (site.name ~ " | " ~ site.role ~ " " ~ site.area_phrase) %}
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ page_description or site.description }}">
+{% if site.draft %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% if site.site_url %}
+<link rel="canonical" href="{{ site.site_url }}/{{ '' if path == 'index.html' else path }}">
+<meta property="og:url" content="{{ site.site_url }}/{{ '' if path == 'index.html' else path }}">
+<meta property="og:image" content="{{ site.site_url }}/assets/img/og.png">
+{% endif %}
+<meta property="og:type" content="{{ 'article' if item and kind == 'arthra' else 'website' }}">
+<meta property="og:title" content="{{ full_title }}">
+<meta property="og:description" content="{{ page_description or site.description }}">
+<meta property="og:locale" content="el_GR">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="{{ root }}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{ root }}assets/fonts/noto-sans-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}assets/css/style.css">
+{% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+{% if site.draft %}
+<div class="draft">Δοκιμαστική έκδοση: τα στοιχεία και τα κείμενα σε «εισαγωγικά» είναι ενδεικτικά</div>
+{% endif %}
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <p class="tb-left">{{ icon('map-pin', 'tb-ico') }}<span>Γραφείο {{ site.area_phrase }} &amp; online συνεδρίες</span></p>
+    <ul class="tb-right">
+      <li><a href="tel:{{ site.phone_href }}">{{ icon('phone', 'tb-ico') }}<span>{{ site.phone }}</span></a></li>
+      <li class="tb-hours">{{ icon('clock', 'tb-ico') }}<span>{{ site.hours[0].days }} {{ site.hours[0].time }}</span></li>
+      <li class="tb-cta"><a href="{{ url('epikoinonia.html') }}">Επικοινωνήστε για ραντεβού</a></li>
+    </ul>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap hd-in">
+    <a class="logo" href="{{ url('index.html') }}">
+      <span class="logo-mark" aria-hidden="true">Ψ</span>
+      <span class="logo-text"><span class="logo-name">{{ site.name }}</span><span class="logo-role">{{ site.role }}</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
+      <span class="bars" aria-hidden="true"></span><span class="sr">Μενού</span>
+    </button>
+    <nav id="nav" class="nav" aria-label="Κύριο μενού">
+      <ul class="menu">
+        <li><a href="{{ url('index.html') }}"{% if section == 'index.html' %} aria-current="page"{% endif %}>Αρχική</a></li>
+        <li><a href="{{ url('sxetika.html') }}"{% if section == 'sxetika.html' %} aria-current="page"{% endif %}>Βιογραφικό</a></li>
+        {% for key, label in [('psychotherapeia', 'Ψυχοθεραπεία'), ('themata', 'Υπηρεσίες')] %}
+        <li class="has-sub">
+          <a href="{{ url(key ~ '.html') }}"{% if section == key ~ '.html' %} aria-current="page"{% endif %}>{{ label }}</a>
+          <button class="sub-btn" type="button" aria-expanded="false" aria-label="Υπομενού: {{ label }}">{{ icon('chevron-down') }}</button>
+          <ul class="sub">
+            {% for t in coll[key] %}<li><a href="{{ url(t.path) }}"{% if path == t.path %} aria-current="page"{% endif %}>{{ t.title }}</a></li>{% endfor %}
+          </ul>
+        </li>
+        {% endfor %}
+        <li><a href="{{ url('grafeio.html') }}"{% if section == 'grafeio.html' %} aria-current="page"{% endif %}>Το γραφείο</a></li>
+        <li><a href="{{ url('arthra.html') }}"{% if section == 'arthra.html' %} aria-current="page"{% endif %}>Άρθρα</a></li>
+        <li><a href="{{ url('epikoinonia.html') }}"{% if section == 'epikoinonia.html' %} aria-current="page"{% endif %}>Επικοινωνία</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap ft-grid">
+    <div class="ft-col">
+      <h2 class="ft-h">Διεύθυνση γραφείου</h2>
+      <p>{{ site.address.street }}<br>{{ site.address.floor }}<br>{{ site.address.postal_code }} {{ site.address.city }}</p>
+      <h2 class="ft-h">Επικοινωνία</h2>
+      <p><a href="tel:{{ site.phone_href }}">{{ site.phone }}</a>{% if site.mobile %}<br><a href="tel:{{ site.mobile_href }}">{{ site.mobile }}</a>{% endif %}<br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <h2 class="ft-h">Ώρες</h2>
+      <p>{% for h in site.hours %}{{ h.days }}: {{ h.time }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+    </div>
+    <div class="ft-col">
+      <h2 class="ft-h">Ψυχοθεραπεία</h2>
+      <ul class="ft-links">
+        {% for t in coll.psychotherapeia %}<li><a href="{{ url(t.path) }}">{{ t.title }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h2 class="ft-h">Υπηρεσίες</h2>
+      <ul class="ft-links">
+        {% for t in coll.themata %}<li><a href="{{ url(t.path) }}">{{ t.short }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h2 class="ft-h">Πληροφορίες</h2>
+      <ul class="ft-links">
+        <li><a href="{{ url('sxetika.html') }}">Βιογραφικό</a></li>
+        <li><a href="{{ url('grafeio.html') }}">Το γραφείο</a></li>
+        <li><a href="{{ url('arthra.html') }}">Άρθρα ψυχολογίας</a></li>
+        <li><a href="{{ url('syxnes-erotiseis.html') }}">Συχνές ερωτήσεις</a></li>
+        <li><a href="{{ url('epikoinonia.html') }}">Επικοινωνία</a></li>
+        <li><a href="{{ url('aporrito.html') }}">Πολιτική απορρήτου</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap ft-sos">
+    <p><strong>Σε επείγουσα κατάσταση</strong> μην περιμένετε ραντεβού. Καλέστε:
+      {% for e in data.emergency %}<span class="sos-item"><a href="tel:{{ e.number }}">{{ e.number }}</a> {{ e.label }}</span>{% endfor %}
+    </p>
+  </div>
+  <div class="ft-base">
+    <div class="wrap ft-base-in">
+      <p>© {{ site.copyright_start }}{% if site.year > site.copyright_start %}–{{ site.year }}{% endif %} {{ site.name }}, {{ site.role }} | {{ site.license }}</p>
+      {% set s = site.social %}
+      {% if s.facebook or s.instagram or s.linkedin %}
+      <ul class="social">
+        {% if s.facebook %}<li><a href="{{ s.facebook }}" rel="noopener" aria-label="Facebook">{{ icon('facebook') }}</a></li>{% endif %}
+        {% if s.instagram %}<li><a href="{{ s.instagram }}" rel="noopener" aria-label="Instagram">{{ icon('instagram') }}</a></li>{% endif %}
+        {% if s.linkedin %}<li><a href="{{ s.linkedin }}" rel="noopener" aria-label="LinkedIn">{{ icon('linkedin') }}</a></li>{% endif %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+<script src="{{ root }}assets/js/main.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,27 @@
+<section class="deep contact-band">
+  <div class="wrap contact-in">
+    <div class="contact-main">
+      <h2>Όταν είστε έτοιμοι, είμαι εδώ.</h2>
+      <p>Τηλεφωνήστε μου ή στείλτε ένα σύντομο μήνυμα. Η πρώτη επικοινωνία δεν σας δεσμεύει σε τίποτα.</p>
+      <a class="big-phone" href="tel:{{ site.phone_href }}">{{ site.phone }}</a>
+      <div class="actions">
+        <a class="btn btn-light" href="{{ root }}epikoinonia.html">Στείλτε μήνυμα</a>
+        <a class="btn btn-ghost" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      </div>
+    </div>
+    <dl class="facts">
+      <div>
+        <dt>Γραφείο</dt>
+        <dd>{{ site.address.street }}, {{ site.address.floor }}<br>{{ site.address.postal_code }} {{ site.address.city }}<br><a href="{{ root }}grafeio.html">Πώς θα έρθετε</a></dd>
+      </div>
+      <div>
+        <dt>Ώρες</dt>
+        <dd>{% for h in site.hours %}<span class="hrow"><span>{{ h.days }}</span><span>{{ h.time }}</span></span>{% endfor %}</dd>
+      </div>
+      <div>
+        <dt>Online</dt>
+        <dd>Συνεδρίες μέσω βιντεοκλήσης, από όπου κι αν βρίσκεστε. <a href="{{ root }}psychotherapeia/online.html">Περισσότερα</a></dd>
+      </div>
+    </dl>
+  </div>
+</section>
