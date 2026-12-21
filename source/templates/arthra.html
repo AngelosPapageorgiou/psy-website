@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_head %}
+{% set page_title = "Άρθρα" %}
+{% set page_description = "Άρθρα για την ψυχική υγεία, τις σχέσεις και την ψυχοθεραπεία." %}
+{% block main %}
+{{ page_head("Άρθρα", "Σκέψεις και πληροφορίες για την ψυχική υγεία, τις σχέσεις και την ψυχοθεραπεία.", [], root) }}
+<section class="band">
+  <div class="wrap">
+    <ul class="post-list post-list-page">
+      {% for a in coll.arthra %}
+      <li>
+        <a href="{{ root }}{{ a.path }}">
+          <time datetime="{{ a.date }}">{{ a.date_text }}</time>
+          <span class="post-title">{{ a.title }}</span>
+          <span class="post-text">{{ a.summary }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if coll.arthra and coll.arthra[0].sample %}<p class="sample-note">Τα άρθρα είναι δείγματα για τη μορφή της σελίδας.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

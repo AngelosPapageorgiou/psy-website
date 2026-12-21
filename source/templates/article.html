@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import aside_cta %}
+{% set page_title = item.title %}
+{% set page_description = item.summary %}
+{% block head %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": item.title,
+  "description": item.summary,
+  "datePublished": item.date | string,
+  "inLanguage": "el",
+  "author": {"@type": "Person", "name": site.name}
+} | tojson_ld }}
+</script>
+{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Διαδρομή">
+      <a href="{{ root }}index.html">Αρχική</a><span aria-hidden="true">/</span><a href="{{ root }}arthra.html">Άρθρα</a>
+    </nav>
+    <h1>{{ item.title }}</h1>
+    <p class="byline"><time datetime="{{ item.date }}">{{ item.date_text }}</time><span>{{ site.name }}</span></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap with-aside">
+    <article class="prose">
+      {% if item.sample %}<p class="sample-note">Δείγμα άρθρου για τη μορφή της σελίδας.</p>{% endif %}
+      {{ item.html | safe }}
+    </article>
+    <aside>{{ aside_cta(site, root) }}</aside>
+  </div>
+</section>
+{% endblock %}

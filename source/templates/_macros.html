@@ -1,0 +1,22 @@
+{% macro page_head(title, lead=None, crumbs=[], root='') %}
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Διαδρομή">
+      <a href="{{ root }}index.html">Αρχική</a>
+      {% for href, label in crumbs %}<span aria-hidden="true">/</span><a href="{{ root }}{{ href }}">{{ label }}</a>{% endfor %}
+    </nav>
+    <h1>{{ title }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro aside_cta(site, root='') %}
+<div class="cta-card">
+  <h2>Κλείστε ραντεβού</h2>
+  <p>Τηλεφωνήστε ή στείλτε μήνυμα. Θα σας απαντήσω το συντομότερο.</p>
+  <a class="cta-phone" href="tel:{{ site.phone_href }}">{{ site.phone }}</a>
+  <a class="btn" href="{{ root }}epikoinonia.html">Στείλτε μήνυμα</a>
+  <p class="cta-small">Στο γραφείο {{ site.area_phrase }} ή online.</p>
+</div>
+{% endmacro %}
