@@ -29,6 +29,7 @@
     <p class="eyebrow">{{ site.role }}</p>
     <h1>{{ site.name }}</h1>
     <p class="hero-lead">{{ data.hero.lead }}</p>
+    <p class="hero-sub">{{ data.hero.sub[0] }}&nbsp;· <span class="nowrap">{{ data.hero.sub[1] }}</span></p>
     <p class="hero-place">{{ icon('map-pin', 'ico') }}Γραφείο {{ site.area_phrase }}</p>
     <div class="actions">
       <a class="btn" href="{{ url('epikoinonia.html') }}">Κλείστε ραντεβού</a>
@@ -40,10 +41,9 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="side">
+    <div class="side side-left">
       <div class="side-head">
         <h2>{{ data.welcome.title }}</h2>
-        <p class="side-sub">{{ site.role }}<br>{{ site.area }}</p>
       </div>
       <div class="side-body">
         {% for p in data.welcome.paragraphs %}<p>{{ p | fill }}</p>{% endfor %}
