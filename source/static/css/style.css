@@ -79,21 +79,6 @@ p{margin:0 0 1.1em}
 
 .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;fill:#fff}
 
-/* ---------- μπάρα επικοινωνίας ---------- */
-.topbar{background:var(--alt);border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted)}
-.topbar-in{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}
-.tb-left{display:flex;align-items:center;gap:8px;margin:0}
-.tb-right{display:flex;align-items:center;list-style:none;margin:0;padding:0}
-.tb-right li{display:flex;align-items:center;gap:8px;padding:0 16px;border-left:1px solid var(--line)}
-.tb-right li:first-child{border-left:0}
-.tb-right li:last-child{padding-right:0}
-.tb-right a{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
-.tb-ico{width:15px;height:15px;color:var(--accent);flex:none}
-.tb-cta a{color:var(--accent);font-weight:600}
-.tb-right a,.tb-right span{white-space:nowrap}
-@media (max-width:900px){.tb-left,.tb-right .tb-hours{display:none}.topbar-in{justify-content:center}}
-@media (max-width:400px){.tb-right li{padding:0 10px}.topbar{font-size:13px}}
-
 /* ---------- κεφαλίδα ---------- */
 .site-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
 .hd-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:92px}
