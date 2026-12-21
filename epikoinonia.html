@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_head %}
+{% set page_title = "Επικοινωνία" %}
+{% set page_description = "Κλείστε ραντεβού: " ~ site.phone ~ ", " ~ site.email ~ ". Γραφείο " ~ site.area_phrase ~ " και online συνεδρίες." %}
+{% block main %}
+{{ page_head("Επικοινωνία", "Για να κλείσετε ραντεβού ή για οποιαδήποτε απορία, τηλεφωνήστε ή στείλτε μου ένα μήνυμα.", [], root, site) }}
+<section class="sec">
+  <div class="wrap contact-page">
+    <div class="contact-details">
+      <h2>Τηλέφωνο</h2>
+      <p class="addr"><a href="tel:{{ site.phone_href }}">{{ site.phone }}</a>{% if site.mobile %}<br><a href="tel:{{ site.mobile_href }}">{{ site.mobile }}</a>{% endif %}</p>
+      <h2>Email</h2>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <h2>Γραφείο</h2>
+      <p>{{ site.address.street }}, {{ site.address.floor }}<br>{{ site.address.postal_code }} {{ site.address.city }}<br><a href="{{ root }}grafeio.html">Πώς θα έρθετε</a></p>
+      <h2>Ώρες</h2>
+      <dl class="hours">
+        {% for h in site.hours %}<div><dt>{{ h.days }}</dt><dd>{{ h.time }}</dd></div>{% endfor %}
+      </dl>
+    </div>
+
+    <div class="form-wrap">
+      <h2>Στείλτε μήνυμα</h2>
+      {% include "_form.html" %}
+    </div>
+  </div>
+</section>
+<section class="map-band">
+  <div class="wrap">
+    {% include "_map.html" %}
+  </div>
+</section>
+{% endblock %}

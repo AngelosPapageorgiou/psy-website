@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_head, photo %}
+{% set page_title = "Το γραφείο" %}
+{% set page_description = "Το γραφείο βρίσκεται " ~ site.area_phrase ~ ", " ~ site.address.street ~ ". Πώς θα έρθετε, ώρες λειτουργίας και χάρτης." %}
+{% block main %}
+{{ page_head("Το γραφείο", "Ένας ήσυχος, ιδιωτικός χώρος " ~ site.area_phrase ~ ", εύκολα προσβάσιμος με τα μέσα μεταφοράς.", [], root, site) }}
+<section class="sec">
+  <div class="wrap office">
+    <div class="office-info">
+      <h2>Διεύθυνση</h2>
+      <p class="addr">{{ site.address.street }}, {{ site.address.floor }}<br>{{ site.address.postal_code }} {{ site.address.city }}</p>
+      {% if site.map_link %}<p><a class="more" href="{{ site.map_link }}" rel="noopener">Οδηγίες στο Google Maps</a></p>{% endif %}
+      <h2>Πώς θα έρθετε</h2>
+      <ul class="plain">
+        {% for d in site.address.directions %}<li>{{ d }}</li>{% endfor %}
+      </ul>
+      <h2>Ώρες</h2>
+      <dl class="hours">
+        {% for h in site.hours %}<div><dt>{{ h.days }}</dt><dd>{{ h.time }}</dd></div>{% endfor %}
+      </dl>
+      <p class="muted">Οι συνεδρίες γίνονται μόνο κατόπιν ραντεβού.</p>
+    </div>
+    {% include "_map.html" %}
+  </div>
+</section>
+<section class="sec sec-alt gallery-band">
+  <div class="wrap">
+    <header class="sec-head"><p class="eyebrow">Το γραφείο</p><h2>Ο χώρος</h2><span class="rule" aria-hidden="true"></span></header>
+    <div class="gallery">
+      {% for ph in site.photos.office %}{{ photo(site, root, ph, "Ο χώρος του γραφείου", "wide" if loop.first else "") }}{% endfor %}
+    </div>
+    </div>
+  </div>
+</section>
+<section class="cta-strip">
+  <div class="wrap cta-in">
+    <p>{{ data.cta.text }}</p>
+    <a class="btn btn-line" href="epikoinonia.html">{{ data.cta.button }}</a>
+  </div>
+</section>
+{% endblock %}

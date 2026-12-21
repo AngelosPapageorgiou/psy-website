@@ -1,0 +1,29 @@
+<section class="contact-sec" id="epikoinonia" style="background-image:url('{{ root }}assets/img/{{ site.photos.hero }}')">
+  <div class="wrap">
+    <div class="contact-card">
+      <div class="contact-side">
+        <h2>Στοιχεία επικοινωνίας</h2>
+        <ul class="contact-list">
+          <li>{{ icon('phone', 'ico') }}<span><a href="tel:{{ site.phone_href }}">{{ site.phone }}</a>{% if site.mobile %}<br><a href="tel:{{ site.mobile_href }}">{{ site.mobile }}</a>{% endif %}</span></li>
+          <li>{{ icon('mail', 'ico') }}<span><a href="mailto:{{ site.email }}">{{ site.email }}</a></span></li>
+          <li>{{ icon('map-pin', 'ico') }}<span>{{ site.address.street }}, {{ site.address.floor }}<br>{{ site.address.postal_code }} {{ site.address.city }}</span></li>
+          <li>{{ icon('clock', 'ico') }}<span>{% for h in site.hours %}{{ h.days }}: {{ h.time }}{% if not loop.last %}<br>{% endif %}{% endfor %}</span></li>
+        </ul>
+        {% set s = site.social %}
+        {% if s.facebook or s.instagram or s.linkedin %}
+        <ul class="social">
+          {% if s.facebook %}<li><a href="{{ s.facebook }}" rel="noopener" aria-label="Facebook">{{ icon('facebook') }}</a></li>{% endif %}
+          {% if s.instagram %}<li><a href="{{ s.instagram }}" rel="noopener" aria-label="Instagram">{{ icon('instagram') }}</a></li>{% endif %}
+          {% if s.linkedin %}<li><a href="{{ s.linkedin }}" rel="noopener" aria-label="LinkedIn">{{ icon('linkedin') }}</a></li>{% endif %}
+        </ul>
+        {% endif %}
+      </div>
+      <div class="contact-main">
+        <h2>Επικοινωνία</h2>
+        <p class="contact-intro">Για πληροφορίες ή για να κλείσετε ραντεβού στο γραφείο {{ site.area_phrase }} ή online, συμπληρώστε τη φόρμα και θα σας απαντήσω το συντομότερο.</p>
+        {% include "_form.html" %}
+      </div>
+    </div>
+  </div>
+</section>
+{% include "_map.html" %}
