@@ -72,8 +72,24 @@
   </div>
 </section>
 
-<section class="band-accent">
+<section class="band-accent band-method">
   <svg class="wave wave-top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v26C1220 70 980 64 720 36S220 0 0 40z"/></svg>
+  <div class="wrap">
+    {{ section_head(data.method.label, data.method.title, data.method.intro) }}
+    <ul class="principles">
+      {% for p in data.method.principles %}
+      <li>
+        {{ icon(p.icon, 'fmt-ico') }}
+        <h3 class="fmt-title">{{ p.title }}</h3>
+        <p>{{ p.text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <svg class="wave wave-bottom" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70h1440V30C1220 0 980 4 720 34S220 72 0 26z"/></svg>
+</section>
+
+<section class="sec sec-alt formats-sec">
   <div class="wrap">
     {{ section_head('Ψυχοθεραπεία', 'Τρόποι συνεργασίας') }}
     <ul class="formats">
@@ -89,7 +105,6 @@
       {% endfor %}
     </ul>
   </div>
-  <svg class="wave wave-bottom" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70h1440V30C1220 0 980 4 720 34S220 72 0 26z"/></svg>
 </section>
 
 <section class="sec">
