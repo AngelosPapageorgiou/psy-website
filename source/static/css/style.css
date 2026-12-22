@@ -1,7 +1,6 @@
 /* ==========================================================================
    Ιστοσελίδα ψυχολόγου — στυλ
-   Για αλλαγή χρώματος αρκεί να αλλάξετε το --accent (και το --accent-d,
-   μια πιο σκούρα απόχρωση του ίδιου χρώματος) στο :root.
+   Όλα τα χρώματα ορίζονται μία φορά, στο :root παρακάτω.
    ========================================================================== */
 
 @font-face{font-family:"Noto Sans";font-style:normal;font-weight:100 900;font-display:swap;
@@ -13,19 +12,23 @@
 
 :root{
   color-scheme:light;
-  --accent:#2b6b68;          /* κύριο χρώμα */
-  --accent-d:#1f5250;        /* σκουρότερο, για hover */
-  --accent-l:#e7efee;        /* πολύ ανοιχτό, για φόντα */
-  --ink:#2a2e32;             /* τίτλοι */
-  --text:#565d63;            /* κείμενο */
-  --muted:#80878d;
-  --line:#e3e5e6;
-  --alt:#f6f6f4;             /* γκρι ζώνες */
-  --dark:#2c3135;            /* υποσέλιδο */
-  --dark-2:#24282b;
-  --slate:#27373b;           /* σκούρα ζώνη βιογραφικού */
-  --on-dark:#e9ebec;
-  --on-dark-2:#a7aeb3;
+  /* παλέτα (από την επαγγελματική κάρτα) */
+  --band:#886b6d;            /* φόντο σκούρας ζώνης με τα κύματα */
+  --accent:#755859;          /* κουμπιά, links, εικονίδια, περιγράμματα */
+  --accent-d:#5f4647;        /* hover / active */
+  --accent-l:#e9dad3;        /* κύκλος φωτογραφίας, μικρές επιφάνειες */
+  --alt:#faf6f3;             /* ζεστό υπόλευκο (στη θέση του γκρι) */
+  --white:#ffffff;
+  --ink:#3d2f30;             /* τίτλοι */
+  --text:#6b5a5a;            /* κείμενο */
+  --muted:#6b5a5a;           /* δευτερεύον κείμενο (ίδιο με το κείμενο για αντίθεση ≥ 4.5:1) */
+  --deco:#c88c85;            /* ΜΟΝΟ διακοσμητικά, ποτέ για κείμενο */
+  --line:#e9dad3;            /* λεπτές γραμμές */
+  --dark:#3d2f30;            /* υποσέλιδο */
+  --dark-2:#322627;          /* κάτω λωρίδα υποσέλιδου */
+  --on-dark:#faf6f3;
+  --on-dark-2:#e9dad3;
+  --shadow:61,47,48;         /* rgb για σκιές */
   --font:"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --max:1180px;
   --gut:clamp(18px,4vw,40px);
@@ -55,7 +58,7 @@ p{margin:0 0 1.1em}
 
 /* ---------- κοινά στοιχεία ---------- */
 .eyebrow{margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-.rule{display:block;width:64px;height:2px;background:var(--accent);margin:18px auto 24px}
+.rule{display:block;width:64px;height:2px;background:var(--deco);margin:18px auto 24px}
 .sec-head{text-align:center;max-width:760px;margin:0 auto 52px}
 .sec-head h2{margin:0}
 .sec-head .rule{margin-bottom:0}
@@ -72,7 +75,6 @@ p{margin:0 0 1.1em}
 .btn:hover{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
 .btn-line{background:transparent;color:var(--accent)}
 .btn-line:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-.btn-ghost{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}
 .btn-small{min-height:42px;padding:9px 20px;font-size:12.5px}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .link-more{font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:1.5px solid var(--accent);padding-bottom:3px}
@@ -95,7 +97,7 @@ p{margin:0 0 1.1em}
 .sub-btn{display:grid;place-items:center;width:22px;height:30px;margin-left:-8px;margin-right:2px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}
 .sub-btn .ico{width:15px;height:15px;transition:transform .2s}
 .sub{display:none;position:absolute;top:100%;left:0;z-index:5;min-width:270px;margin:0;padding:10px 0;list-style:none;background:#fff;
-  border-top:2px solid var(--accent);box-shadow:0 14px 30px -12px rgba(30,40,45,.28)}
+  border-top:2px solid var(--accent);box-shadow:0 14px 30px -12px rgba(var(--shadow),.28)}
 .has-sub:hover .sub,.has-sub:focus-within .sub,.has-sub.open .sub{display:block}
 .sub a{display:block;padding:9px 22px;font-size:15px;color:var(--text);text-decoration:none;line-height:1.4}
 .sub a:hover,.sub a[aria-current=page]{background:var(--alt);color:var(--accent)}
@@ -109,7 +111,7 @@ p{margin:0 0 1.1em}
 @media (max-width:1180px){
   .menu-btn{display:inline-flex}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 92px);overflow:auto;background:#fff;
-    border-bottom:1px solid var(--line);box-shadow:0 18px 30px -20px rgba(30,40,45,.35)}
+    border-bottom:1px solid var(--line);box-shadow:0 18px 30px -20px rgba(var(--shadow),.35)}
   .nav.open{display:block}
   .menu{flex-direction:column;align-items:stretch;padding:6px var(--gut) 20px}
   .menu > li{flex-wrap:wrap;border-bottom:1px solid var(--line)}
@@ -125,9 +127,9 @@ p{margin:0 0 1.1em}
 @media (max-width:440px){.logo-name{font-size:19px}.logo-role{font-size:10.5px;letter-spacing:.1em}.logo-mark{width:44px;height:44px;font-size:24px}}
 
 /* ---------- hero αρχικής ---------- */
-.hero{position:relative;display:flex;align-items:center;min-height:clamp(520px,74vh,720px);background:#cfcac3 center right/cover no-repeat}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(520px,74vh,720px);background:var(--accent-l) center right/cover no-repeat}
 .hero::before{content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(247,246,243,.94) 0%,rgba(247,246,243,.8) 40%,rgba(247,246,243,.15) 72%,rgba(247,246,243,0) 100%)}
+  background:linear-gradient(90deg,rgba(250,246,243,.94) 0%,rgba(250,246,243,.8) 40%,rgba(250,246,243,.15) 72%,rgba(250,246,243,0) 100%)}
 .hero-in{position:relative;width:100%;padding-block:72px 150px}
 .hero .eyebrow{color:var(--accent);margin-bottom:14px}
 .hero h1{font-size:clamp(42px,6vw,74px);font-weight:200;line-height:1.05;margin:0 0 22px;letter-spacing:-.015em}
@@ -137,11 +139,11 @@ p{margin:0 0 1.1em}
 .hero-place{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;margin:0}
 .hero-place .ico{color:var(--accent);width:16px;height:16px}
 .hero .wave{height:90px}
-@media (max-width:700px){.hero::before{background:rgba(247,246,243,.84)}.hero-in{padding-block:56px 120px}}
+@media (max-width:700px){.hero::before{background:rgba(250,246,243,.84)}.hero-in{padding-block:56px 120px}}
 
 /* ---------- ζώνη τίτλου εσωτερικών σελίδων ---------- */
-.page-hero{position:relative;background:#cfcac3 center right/cover no-repeat;padding-block:clamp(56px,7vw,92px) clamp(96px,10vw,130px)}
-.page-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,246,243,.94),rgba(247,246,243,.72) 55%,rgba(247,246,243,.2))}
+.page-hero{position:relative;background:var(--accent-l) center right/cover no-repeat;padding-block:clamp(56px,7vw,92px) clamp(96px,10vw,130px)}
+.page-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,246,243,.94),rgba(250,246,243,.72) 55%,rgba(250,246,243,.2))}
 .page-hero .wrap{position:relative}
 .page-hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:200;line-height:1.1;margin:0;max-width:22ch}
 .page-hero .lead{max-width:60ch;margin:18px 0 0;font-size:18px;font-weight:300;color:var(--ink)}
@@ -166,45 +168,33 @@ p{margin:0 0 1.1em}
 .photo{margin:0;overflow:hidden;background:var(--accent-l)}
 .photo img{width:100%;height:100%;object-fit:cover}
 .photo-slot{display:grid;place-items:center;align-content:center;gap:10px;color:var(--accent);
-  background:var(--accent-l) repeating-linear-gradient(135deg,transparent 0 16px,rgba(43,107,104,.06) 16px 17px)}
+  background:var(--accent-l) repeating-linear-gradient(135deg,transparent 0 16px,rgba(117,88,89,.06) 16px 17px)}
 .slot-ico{width:56px;height:56px;stroke-width:1;opacity:.55}
 .photo-slot span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .photo.round{width:clamp(220px,26vw,320px);aspect-ratio:1;border-radius:50%}
 @media (max-width:820px){.about-teaser{grid-template-columns:minmax(0,1fr);justify-items:center}}
 
 /* ---------- χρωματιστή ζώνη: τρόποι συνεργασίας ---------- */
-.band-accent{position:relative;background:var(--accent);color:#fff;padding-block:calc(var(--pad) + 50px)}
+.band-accent{position:relative;background:var(--band);color:#fff;padding-block:calc(var(--pad) + 50px)}
 .band-accent .wave{height:70px}
 .band-accent .wave-top{top:-1px;bottom:auto}
 .sec-alt + .band-accent .wave-top{fill:var(--alt)}
-.band-accent .eyebrow{color:rgba(255,255,255,.8)}
+.band-accent .eyebrow{color:#fff}
 .band-accent .sec-head h2{color:#fff}
-.band-accent .rule{background:rgba(255,255,255,.6)}
-.formats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 24px}
-.formats a{display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;text-decoration:none}
+.band-accent .rule{background:#fff}
 .fmt-ico{width:76px;height:76px;stroke-width:1;margin-bottom:22px}
 .fmt-title{font-size:19px;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
-.fmt-sub{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.75;margin-top:2px}
-.formats .btn{margin-top:22px;min-height:42px;padding:9px 18px;font-size:12px}
-.formats a:hover .btn{background:#fff;color:var(--accent);border-color:#fff}
-@media (max-width:1000px){.formats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:620px){.formats{grid-template-columns:repeat(2,minmax(0,1fr))}.fmt-ico{width:60px;height:60px}.formats .btn{display:none}.fmt-title{font-size:17px}}
+@media (max-width:620px){.fmt-ico{width:60px;height:60px}.fmt-title{font-size:17px}}
 
 /* «Η θεραπευτική μου προσέγγιση» στη σκούρα ζώνη */
 .band-method{hyphens:none;-webkit-hyphens:none;padding-bottom:calc(var(--pad) * .5 + 70px)}
-.band-method .wave-bottom{fill:var(--alt)}
-.band-method .sec-sub{max-width:720px;margin-inline:auto;color:rgba(255,255,255,.9)}
+.band-method .sec-sub{max-width:720px;margin-inline:auto;color:#fff}
 .principles{list-style:none;margin:0 auto;padding:0;max-width:1000px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,5vw,64px);text-align:center}
 .principles li{display:flex;flex-direction:column;align-items:center}
 .principles .fmt-title{margin:0;color:#fff;line-height:1.4}
-.principles p{margin:10px 0 0;max-width:34ch;font-size:15px;line-height:1.6;color:rgba(255,255,255,.78)}
+.principles p{margin:10px 0 0;max-width:34ch;font-size:15px;line-height:1.6;color:#fff}
 @media (max-width:760px){.principles{grid-template-columns:minmax(0,1fr)}}
 
-/* «Τρόποι συνεργασίας» σε ανοιχτό φόντο */
-.formats-sec .formats a{color:var(--accent)}
-.formats-sec .fmt-sub{opacity:1;color:var(--accent-d)}
-.formats-sec .btn-ghost{border-color:var(--accent);color:var(--accent)}
-.formats-sec .formats a:hover .btn{background:var(--accent);color:#fff;border-color:var(--accent)}
 
 /* ---------- θέματα με εικονίδια ---------- */
 .topics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:52px 24px}
@@ -233,7 +223,7 @@ p{margin:0 0 1.1em}
 /* ---------- άρθρα ---------- */
 .cards{list-style:none;margin:0 0 44px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .cards a{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--text);transition:box-shadow .2s}
-.cards a:hover{box-shadow:0 16px 34px -20px rgba(30,40,45,.35)}
+.cards a:hover{box-shadow:0 16px 34px -20px rgba(var(--shadow),.35)}
 .card-img{display:grid;place-items:center;aspect-ratio:16/9;background:var(--accent-l);color:var(--accent)}
 .card-img svg{width:44px;height:44px;stroke-width:1;opacity:.6}
 .card-body{display:flex;flex-direction:column;gap:8px;padding:22px 24px 28px}
@@ -249,8 +239,8 @@ p{margin:0 0 1.1em}
 .cta-in p{margin:0;max-width:56ch;font-size:19px;font-weight:300;font-style:italic;color:var(--ink)}
 
 /* ---------- επικοινωνία (αρχική) ---------- */
-.contact-sec{position:relative;background:#3a3f42 center/cover no-repeat;padding-block:var(--pad)}
-.contact-sec::before{content:"";position:absolute;inset:0;background:rgba(36,40,43,.8)}
+.contact-sec{position:relative;background:var(--dark) center/cover no-repeat;padding-block:var(--pad)}
+.contact-sec::before{content:"";position:absolute;inset:0;background:rgba(var(--shadow),.8)}
 .contact-sec .wrap{position:relative}
 .contact-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);max-width:1060px;margin:0 auto;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .contact-side{background:var(--accent);color:#fff;padding:clamp(28px,4vw,48px)}
@@ -274,10 +264,10 @@ p{margin:0 0 1.1em}
 @media (max-width:560px){.field-row{grid-template-columns:minmax(0,1fr)}}
 .field label{display:block;margin-bottom:6px;font-size:13.5px;font-weight:600;color:var(--ink)}
 .opt{font-weight:400;color:var(--muted)}
-.field input,.field textarea,.field select{width:100%;min-height:46px;padding:10px 13px;border:1px solid #d5d9db;border-radius:2px;background:#fff;
+.field input,.field textarea,.field select{width:100%;min-height:46px;padding:10px 13px;border:1px solid var(--accent-l);border-radius:2px;background:#fff;
   font:16px/1.5 var(--font);color:var(--ink)}
 .field select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2380878d' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") right 14px center no-repeat;padding-right:38px}
-.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(43,107,104,.15)}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(117,88,89,.15)}
 .field [aria-invalid=true]{border-color:#b3452f}
 .consent{display:flex;gap:12px;align-items:flex-start;margin:4px 0 22px;font-size:14px;line-height:1.6;color:var(--text)}
 .consent input{width:19px;height:19px;margin-top:2px;flex:none;accent-color:var(--accent)}
@@ -289,11 +279,11 @@ p{margin:0 0 1.1em}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 
 /* ---------- χάρτης ---------- */
-.map{position:relative;height:360px;display:grid;place-items:center;overflow:hidden;background:#e8ebe9}
+.map{position:relative;height:360px;display:grid;place-items:center;overflow:hidden;background:var(--alt)}
 .map-art{position:absolute;inset:0;width:100%;height:100%}
 .map-art path{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round}
 .map-art .minor{stroke-width:7}
-.map-msg{position:relative;display:grid;justify-items:center;gap:6px;padding:22px 28px;background:#fff;text-align:center;box-shadow:0 14px 30px -16px rgba(30,40,45,.4);max-width:340px}
+.map-msg{position:relative;display:grid;justify-items:center;gap:6px;padding:22px 28px;background:#fff;text-align:center;box-shadow:0 14px 30px -16px rgba(var(--shadow),.4);max-width:340px}
 .map-msg p{margin:0;font-size:15px}
 .map-pin{width:30px;height:30px;color:var(--accent)}
 .map-note{font-size:13px!important;color:var(--muted)}
@@ -309,7 +299,7 @@ p{margin:0 0 1.1em}
 .ft-links{list-style:none;margin:0;padding:0}
 .ft-links li{border-bottom:1px solid rgba(255,255,255,.08)}
 .ft-links a{display:flex;gap:10px;padding:8px 0}
-.ft-links a::before{content:"›";color:#7fb3ae}
+.ft-links a::before{content:"›";color:var(--deco)}
 .ft-sos{margin-top:48px;padding-block:22px;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
 .ft-sos p{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
 .ft-sos strong{color:#fff;font-weight:600}
@@ -331,13 +321,13 @@ p{margin:0 0 1.1em}
 .intro-photo{min-height:420px}
 @media (max-width:820px){.intro-card{grid-template-columns:minmax(0,1fr)}.intro-photo{min-height:340px;order:-1}}
 .cv-page .sec-flush{padding-bottom:var(--pad)}
-.band-dark{background:var(--slate);color:var(--on-dark-2);padding-block:var(--pad)}
-.band-dark .eyebrow{color:#8fc0bb}
+.band-dark{background:var(--band);color:#fff;padding-block:var(--pad)}
+.band-dark .eyebrow{color:#fff}
 .band-dark .sec-head h2{color:#fff}
-.band-dark .rule{background:#8fc0bb}
+.band-dark .rule{background:#fff}
 .edu{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 72px;max-width:1040px}
 .edu li{text-align:center}
-.edu-ico{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border:1px solid rgba(255,255,255,.3);border-radius:50%;color:#8fc0bb}
+.edu-ico{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border:1px solid #fff;border-radius:50%;color:#fff}
 .edu-ico svg{width:28px;height:28px;stroke-width:1.4}
 .edu h3{color:#fff;font-size:20px;font-weight:300;margin-bottom:10px}
 .edu p{margin:0;font-size:15.5px}

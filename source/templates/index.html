@@ -89,24 +89,6 @@
   <svg class="wave wave-bottom" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70h1440V30C1220 0 980 4 720 34S220 72 0 26z"/></svg>
 </section>
 
-<section class="sec sec-alt formats-sec">
-  <div class="wrap">
-    {{ section_head('Ψυχοθεραπεία', 'Τρόποι συνεργασίας') }}
-    <ul class="formats">
-      {% for t in coll.psychotherapeia %}
-      <li>
-        <a href="{{ url(t.path) }}">
-          {{ icon(t.icon, 'fmt-ico') }}
-          <span class="fmt-title">{{ t.short }}</span>
-          <span class="fmt-sub">Ψυχοθεραπεία</span>
-          <span class="btn btn-ghost">Μάθετε περισσότερα</span>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-
 <section class="sec">
   <div class="wrap">
     {{ section_head('Θέματα', 'Θέματα που μπορούμε να δουλέψουμε') }}

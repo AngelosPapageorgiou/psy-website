@@ -75,7 +75,7 @@ form:
 # π.χ. "https://username.github.io/psychologos" ή "https://www.example.gr"
 site_url: ""
 language: "el"
-description: "Ψυχολόγος – Ψυχοθεραπεύτρια. Ατομική, ζεύγους, οικογενειακή και ομαδική ψυχοθεραπεία, στο γραφείο και online."
+description: "Ψυχολόγος – Ψυχοθεραπεύτρια. Ατομική ψυχοθεραπεία, στο γραφείο και online."
 
 # Θα εμφανίζεται στο υποσέλιδο
 copyright_start: 2026
