@@ -29,11 +29,10 @@
     <p class="eyebrow">{{ site.role }}</p>
     <h1>{{ site.name }}</h1>
     <p class="hero-lead">{{ data.hero.lead }}</p>
-    <p class="hero-sub">{{ data.hero.sub[0] }}&nbsp;· <span class="nowrap">{{ data.hero.sub[1] }}</span></p>
+    <p class="hero-sub">{{ data.hero.sub[0] }}, <span class="nowrap">{{ data.hero.sub[1] }}</span></p>
     <p class="hero-place">{{ icon('map-pin', 'ico') }}Γραφείο {{ site.area_phrase }}</p>
     <div class="actions">
       <a class="btn" href="{{ url('epikoinonia.html') }}">Κλείστε ραντεβού</a>
-      <a class="btn btn-line" href="{{ url('sxetika.html') }}">Γνωρίστε με</a>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V52C220 6 470 0 720 34s520 56 720 10V90z"/></svg>
@@ -102,41 +101,6 @@
       </li>
       {% endfor %}
     </ul>
-  </div>
-</section>
-
-<section class="sec sec-alt approach">
-  <div class="wrap narrow-c">
-    {{ section_head(data.approach.label, data.approach.title) }}
-    {% for p in data.approach.paragraphs %}<p>{{ p | fill }}</p>{% endfor %}
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    {{ section_head('Άρθρα', 'Τα τελευταία άρθρα') }}
-    <ul class="cards">
-      {% for a in coll.arthra[:3] %}
-      <li>
-        <a href="{{ url(a.path) }}">
-          <span class="card-img">{{ icon('book-open') }}</span>
-          <span class="card-body">
-            <time datetime="{{ a.date }}">{{ a.date_text }}</time>
-            <span class="card-title">{{ a.title }}</span>
-            <span class="card-text">{{ a.summary }}</span>
-          </span>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-    <p class="center"><a class="btn btn-line" href="{{ url('arthra.html') }}">Όλα τα άρθρα</a></p>
-  </div>
-</section>
-
-<section class="cta-strip">
-  <div class="wrap cta-in">
-    <p>{{ data.cta.text }}</p>
-    <a class="btn btn-line" href="{{ url('epikoinonia.html') }}">{{ data.cta.button }}</a>
   </div>
 </section>
 

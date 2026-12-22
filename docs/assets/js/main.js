@@ -103,7 +103,7 @@
       toast.setAttribute('role', 'status');
       document.body.append(toast);
     }
-    toast.textContent = 'Η σελίδα αυτή θα προστεθεί σύντομα.';
+    toast.textContent = a.dataset.soon || 'Η σελίδα αυτή θα προστεθεί σύντομα.';
     toast.classList.add('show');
     clearTimeout(toast.t);
     toast.t = setTimeout(() => toast.classList.remove('show'), 2400);
