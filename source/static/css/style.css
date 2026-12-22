@@ -217,9 +217,15 @@ p{margin:0 0 1.1em}
 .topic-more{margin-top:auto;padding-top:12px;font-size:13.5px;font-weight:600;color:var(--accent);border-bottom:1px solid currentColor;line-height:1.3}
 .topics a:hover .topic-ico{background:var(--accent);color:#fff}
 .topics-list{gap:56px 28px}
+.topics-home{row-gap:36px}
+.topics-home a{cursor:pointer;border-radius:4px}
+.topics-home a:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.topics-home a:hover .topic-ico,.topics-home a:focus-visible .topic-ico{background:var(--accent-l);color:var(--accent-d);border-color:var(--accent-d)}
+.topics-home a:hover .topic-title,.topics-home a:focus-visible .topic-title{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
 .topics-list .topic-text{font-size:14.5px}
 @media (max-width:1000px){.topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:620px){.topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px}.topic-ico{width:88px;height:88px}.topics-list{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.topics-home{row-gap:28px}}
 
 /* ---------- προσέγγιση ---------- */
 .approach p{font-size:17px}
