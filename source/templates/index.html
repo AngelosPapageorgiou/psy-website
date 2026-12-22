@@ -50,16 +50,12 @@
       </div>
     </div>
     <span class="rule rule-side" aria-hidden="true"></span>
-    <div class="side">
+    <div class="side side-help">
       <div class="side-head">
         <h2>{{ data.help.title }}</h2>
-        <p class="side-sub">{{ data.help.subtitle }}</p>
       </div>
       <div class="side-body">
-        <p>{{ data.help.intro }}
-          {% for t in coll.themata %}<a href="{{ url(t.path) }}">{{ t.short | lower }}</a>{{ ', ' if not loop.last else '.' }}{% endfor %}
-        </p>
-        <p>{{ data.help.outro }}</p>
+        {% for p in data.help.paragraphs %}<p>{{ p }}</p>{% endfor %}
       </div>
     </div>
   </div>
