@@ -4,7 +4,7 @@
   {% if label %}<p class="eyebrow">{{ label }}</p>{% endif %}
   <{{ tag }}>{{ title }}</{{ tag }}>
   <span class="rule" aria-hidden="true"></span>
-  {% if sub %}<p class="sec-sub">{{ sub }}</p>{% endif %}
+  {% if sub %}{% for p in ([sub] if sub is string else sub) %}<p class="sec-sub">{{ p }}</p>{% endfor %}{% endif %}
 </header>
 {% endmacro %}
 

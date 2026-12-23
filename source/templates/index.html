@@ -49,6 +49,10 @@
   <svg class="wave wave-top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v26C1220 70 980 64 720 36S220 0 0 40z"/></svg>
   <div class="wrap">
     {{ section_head(data.method.label, data.method.title, data.method.intro) }}
+    <figure class="quote">
+      <blockquote lang="grc"><p>{{ data.method.quote.text }}</p></blockquote>
+      <figcaption>{{ data.method.quote.source }}</figcaption>
+    </figure>
     <ul class="principles">
       {% for p in data.method.principles %}
       <li>
