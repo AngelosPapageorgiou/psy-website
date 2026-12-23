@@ -24,7 +24,15 @@
 {% endblock %}
 {% block main %}
 
-<section class="hero" style="background-image:url('assets/img/{{ site.photos.home_hero }}')">
+<style>
+.home .hero{background-image:url('assets/img/{{ site.photos.home_hero }}')}
+.band-method{background-image:linear-gradient(to top,var(--band) 0,transparent 140px),url('assets/img/{{ site.photos.method }}')}
+@media (max-width:480px){
+.home .hero{background-image:url('assets/img/{{ site.photos.home_hero_mobile }}')}
+.band-method{background-image:linear-gradient(to top,var(--band) 0,transparent 140px),url('assets/img/{{ site.photos.method_mobile }}')}
+}
+</style>
+<section class="hero">
   <div class="wrap hero-in">
     <p class="eyebrow"><span class="nowrap">{{ data.hero.eyebrow[0] }} |</span> <span class="nowrap">{{ data.hero.eyebrow[1] }}</span></p>
     <h1>{{ site.name }}</h1>
@@ -45,7 +53,7 @@
   </div>
 </section>
 
-<section class="band-accent band-method" id="prosegisi" style="background-image:linear-gradient(to top,var(--band) 0,transparent 140px),url('assets/img/{{ site.photos.method }}')">
+<section class="band-accent band-method" id="prosegisi">
   <svg class="wave wave-top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v26C1220 70 980 64 720 36S220 0 0 40z"/></svg>
   <div class="wrap">
     {{ section_head(data.method.label, data.method.title, data.method.intro) }}
