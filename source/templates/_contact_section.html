@@ -6,8 +6,6 @@
         <ul class="contact-list">
           <li>{{ icon('phone', 'ico') }}<span><a href="tel:{{ site.phone_href }}">{{ site.phone }}</a>{% if site.mobile %}<br><a href="tel:{{ site.mobile_href }}">{{ site.mobile }}</a>{% endif %}</span></li>
           <li>{{ icon('mail', 'ico') }}<span><a href="mailto:{{ site.email }}">{{ site.email }}</a></span></li>
-          <li>{{ icon('map-pin', 'ico') }}<span>{{ site.address.street }}, {{ site.address.floor }}<br>{{ site.address.postal_code }} {{ site.address.city }}</span></li>
-          <li>{{ icon('clock', 'ico') }}<span>{% for h in site.hours %}{{ h.days }}: {{ h.time }}{% if not loop.last %}<br>{% endif %}{% endfor %}</span></li>
         </ul>
         {% set s = site.social %}
         {% if s.facebook or s.instagram or s.linkedin %}
@@ -20,10 +18,13 @@
       </div>
       <div class="contact-main">
         <h2>Επικοινωνία</h2>
-        <p class="contact-intro">Για πληροφορίες ή για να κλείσετε ραντεβού στο γραφείο {{ site.area_phrase }} ή online, συμπληρώστε τη φόρμα και θα σας απαντήσω το συντομότερο.</p>
+        <div class="contact-intro">
+          {% for p in data.contact.intro %}
+          <p>{{ p }}</p>
+          {% endfor %}
+        </div>
         {% include "_form.html" %}
       </div>
     </div>
   </div>
 </section>
-{% include "_map.html" %}

@@ -63,23 +63,7 @@
       {% endfor %}
     </ul>
   </div>
-  <svg class="wave wave-bottom" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70h1440V30C1220 0 980 4 720 34S220 72 0 26z"/></svg>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    {{ section_head('Θέματα', 'Θέματα που μπορούμε να δουλέψουμε') }}
-    <ul class="topics topics-home">
-      {% for t in coll.themata %}
-      <li>
-        <a href="{{ url(t.path) }}">
-          <span class="topic-ico">{{ icon(t.icon) }}</span>
-          <span class="topic-title">{{ t.short }}</span>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
+  <svg class="wave wave-bottom" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440V30C1220 0 980 4 720 34S220 72 0 26z"/></svg>
 </section>
 
 {% include "_contact_section.html" %}
