@@ -54,11 +54,12 @@ photos:
   # Εικόνα φόντου στην κορυφή των σελίδων (υπάρχει ήδη μια ουδέτερη)
   hero: "hero.jpg"
   # Φόντο μόνο για την κορυφή της Αρχικής
-  home_hero: "hero-serenity-clean.webp"
-  home_hero_mobile: "hero-serenity-clean-kinito.webp"
+  home_hero: "prosegisi-serenity-clean.webp"
+  home_hero_mobile: "prosegisi-serenity-clean-kinito.webp"
   # Φόντο για την ενότητα «Η θεραπευτική μου προσέγγιση»
   method: "prosegisi-serenity-clean.webp"
   method_mobile: "prosegisi-serenity-clean-kinito.webp"
+  # Φωτογραφία της ψυχολόγου: στην κορυφή της Αρχικής και στο Βιογραφικό (όρθια, αναλογία 4:5)
   portrait: ""
   office: ["", "", ""]
 

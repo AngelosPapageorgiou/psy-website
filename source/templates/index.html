@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import section_head, side_section %}
+{% from "_macros.html" import photo, section_head, side_section %}
 {% block body_class %}home{% endblock %}
 {% block head %}
 <script type="application/ld+json">
@@ -33,12 +33,15 @@
 }
 </style>
 <section class="hero">
-  <div class="wrap hero-in">
-    <p class="eyebrow"><span class="nowrap">{{ data.hero.eyebrow[0] }} |</span> <span class="nowrap">{{ data.hero.eyebrow[1] }}</span></p>
-    <h1>{{ site.name }}</h1>
-    <p class="hero-lead">{{ data.hero.lead }}</p>
-    <div class="actions">
-      <a class="btn" href="{{ url('epikoinonia.html') }}">Κλείστε ραντεβού</a>
+  <div class="wrap hero-in hero-split">
+    {{ photo(site, root, site.photos.portrait, site.name, 'hero-photo') }}
+    <div class="hero-text">
+      <p class="eyebrow"><span class="nowrap">{{ data.hero.eyebrow[0] }} |</span> <span class="nowrap">{{ data.hero.eyebrow[1] }}</span></p>
+      <h1>{{ site.name }}</h1>
+      <p class="hero-lead">{{ data.hero.lead }}</p>
+      <div class="actions">
+        <a class="btn" href="{{ url('epikoinonia.html') }}">Κλείστε ραντεβού</a>
+      </div>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V52C220 6 470 0 720 34s520 56 720 10V90z"/></svg>
