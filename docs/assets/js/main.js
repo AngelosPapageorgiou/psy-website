@@ -16,6 +16,8 @@
       if (!open) closeSubs();
     };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    // κλείσιμο του μενού κινητού όταν επιλεγεί link προς ενότητα της ίδιας σελίδας
+    nav.addEventListener('click', (e) => { const l = e.target.closest('a'); if (l && l.getAttribute('href') !== '#soon') set(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); closeSubs(); } });
   }
   subs.forEach((li) => {

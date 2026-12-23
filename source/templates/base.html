@@ -42,16 +42,16 @@
       <ul class="menu">
         <li><a href="{{ url('index.html') }}"{% if section == 'index.html' %} aria-current="page"{% endif %}>Αρχική</a></li>
         <li><a href="{{ url('sxetika.html') }}"{% if section == 'sxetika.html' %} aria-current="page"{% endif %}>Βιογραφικό</a></li>
-        {% for key, label in [('psychotherapeia', 'Ψυχοθεραπεία'), ('themata', 'Θέματα')] %}
         <li class="has-sub">
-          <a href="{{ url(key ~ '.html') }}"{% if section == key ~ '.html' %} aria-current="page"{% endif %}>{{ label }}</a>
-          <button class="sub-btn" type="button" aria-expanded="false" aria-label="Υπομενού: {{ label }}">{{ icon('chevron-down') }}</button>
-          <ul class="sub">
-            {% for t in coll[key] %}<li><a href="{{ url(t.path) }}"{% if path == t.path %} aria-current="page"{% endif %}>{{ t.title }}</a></li>{% endfor %}
+          <button class="sub-btn sub-label" type="button" aria-expanded="false" aria-controls="sub-psy">Ψυχοθεραπεία{{ icon('chevron-down') }}</button>
+          <ul class="sub" id="sub-psy">
+            <li><a href="{{ url('index.html') }}#prosegisi">Γνωσιακή Θεραπεία</a></li>
+            {#- Όταν φτιαχτεί η σελίδα θεμάτων: href="{{ '{{' }} url('themata.html') {{ '}}' }}" #}
+            <li><a href="#soon" data-soon="Η σελίδα θα προστεθεί σύντομα" data-href="themata.html">Θέματα</a></li>
           </ul>
         </li>
-        {% endfor %}
-        <li><a href="{{ url('grafeio.html') }}"{% if section == 'grafeio.html' %} aria-current="page"{% endif %}>Το γραφείο</a></li>
+        {#- Όταν φτιαχτεί η σελίδα συχνών ερωτήσεων: href="{{ '{{' }} url('syxnes-erotiseis.html') {{ '}}' }}" #}
+        <li><a href="#soon" data-soon="Η σελίδα θα προστεθεί σύντομα" data-href="syxnes-erotiseis.html">FAQ</a></li>
         <li><a href="{{ url('epikoinonia.html') }}"{% if section == 'epikoinonia.html' %} aria-current="page"{% endif %}>Επικοινωνία</a></li>
       </ul>
     </nav>
