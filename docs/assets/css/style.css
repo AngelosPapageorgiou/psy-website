@@ -9,6 +9,10 @@
 @font-face{font-family:"Noto Sans";font-style:normal;font-weight:100 900;font-display:swap;
   src:url("../fonts/noto-sans-latin-wght-normal.woff2") format("woff2-variations");
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* μόνο για το όνομα στο hero (πραγματικό italic) */
+@font-face{font-family:"Noto Serif Display";font-style:italic;font-weight:400;font-display:swap;
+  src:url("../fonts/noto-serif-display-greek-400-italic.woff2") format("woff2");
+  unicode-range:U+0020,U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
 
 :root{
   color-scheme:light;
@@ -132,13 +136,10 @@ p{margin:0 0 1.1em}
 .hero::before{content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,rgba(250,246,243,.94) 0%,rgba(250,246,243,.8) 40%,rgba(250,246,243,.15) 72%,rgba(250,246,243,0) 100%)}
 .hero-in{position:relative;width:100%;padding-block:72px 150px}
-.hero .eyebrow{color:var(--accent);margin-bottom:14px}
-.hero h1{font-size:clamp(42px,6vw,74px);font-weight:200;line-height:1.05;margin:0 0 22px;letter-spacing:-.015em}
-.hero-lead{max-width:34ch;font-size:clamp(19px,1.8vw,23px);font-weight:300;line-height:1.5;color:var(--ink);margin:0 0 8px}
-.hero-sub{max-width:44em;font-size:16px;line-height:1.6;color:var(--muted);margin:0 0 14px}
+.hero .eyebrow{color:var(--accent);margin-bottom:14px;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:"Noto Serif Display",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(40px,2vw + 32px,54px);line-height:1.2;letter-spacing:normal;white-space:nowrap;color:var(--ink);margin:0 0 18px}
+.hero-lead{max-width:34ch;font-size:clamp(19px,1.8vw,23px);font-weight:300;line-height:1.5;color:var(--ink);margin:0}
 .nowrap{white-space:nowrap}
-.hero-place{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;margin:0}
-.hero-place .ico{color:var(--accent);width:16px;height:16px}
 .hero .wave{height:90px}
 @media (max-width:700px){.hero::before{background:rgba(250,246,243,.84)}.hero-in{padding-block:56px 120px}}
 

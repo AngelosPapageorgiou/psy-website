@@ -26,11 +26,9 @@
 
 <section class="hero" style="background-image:url('assets/img/{{ site.photos.hero }}')">
   <div class="wrap hero-in">
-    <p class="eyebrow">{{ site.role }}</p>
+    <p class="eyebrow"><span class="nowrap">{{ data.hero.eyebrow[0] }} |</span> <span class="nowrap">{{ data.hero.eyebrow[1] }}</span></p>
     <h1>{{ site.name }}</h1>
     <p class="hero-lead">{{ data.hero.lead }}</p>
-    <p class="hero-sub">{{ data.hero.sub[0] }}, <span class="nowrap">{{ data.hero.sub[1] }}</span></p>
-    <p class="hero-place">{{ icon('map-pin', 'ico') }}Γραφείο {{ site.area_phrase }}</p>
     <div class="actions">
       <a class="btn" href="{{ url('epikoinonia.html') }}">Κλείστε ραντεβού</a>
     </div>
