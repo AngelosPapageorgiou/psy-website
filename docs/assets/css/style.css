@@ -254,6 +254,10 @@ p{margin:0 0 1.1em}
 .contact-sec{position:relative;background:var(--dark) center/cover no-repeat;padding-block:var(--pad)}
 .contact-sec::before{content:"";position:absolute;inset:0;background:rgba(var(--shadow),.8)}
 .contact-sec .wrap{position:relative}
+/* εισαγωγικό κείμενο πάνω από την κάρτα */
+.contact-lead{max-width:1060px;margin:0 auto 32px;padding:calc(clamp(28px,4vw,48px) + 1px) calc(clamp(20px,5vw,64px) + 1px);color:#fff;text-align:center}
+.contact-lead p{max-width:44em;margin:0 auto;font-size:17px;line-height:1.65;text-wrap:balance}
+.contact-lead .contact-lead-main{margin-bottom:14px;font-family:"Noto Serif Display",Georgia,serif;font-style:italic;font-size:clamp(25px,1.2vw + 20px,34px);line-height:1.35}
 .contact-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);max-width:1060px;margin:0 auto;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .contact-side{background:var(--accent);color:#fff;padding:clamp(28px,4vw,48px)}
 .contact-side h2{color:#fff;font-size:24px;margin-bottom:26px}
@@ -265,8 +269,6 @@ p{margin:0 0 1.1em}
 .contact-main{padding:clamp(28px,4vw,48px)}
 .contact-main h2{text-align:center;font-size:20px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
 .contact-intro{text-align:center;color:var(--muted);font-size:15.5px;margin-bottom:26px}
-.contact-intro p{margin:0 0 .6em}
-.contact-intro p:last-child{margin-bottom:0}
 .social{display:flex;gap:10px;list-style:none;margin:28px 0 0;padding:0}
 .social a{display:grid;place-items:center;width:38px;height:38px;border:1px solid currentColor;border-radius:50%;color:inherit}
 .social svg{width:17px;height:17px}
@@ -442,7 +444,7 @@ p{margin:0 0 1.1em}
 .home .hero .btn{background:#fff;border-color:#fff;color:var(--accent-d)}
 .home .hero .btn:hover{background:var(--accent-l);border-color:var(--accent-l)}
 .home .hero .btn:focus-visible{outline-color:#fff}
-.hero-photo{margin:0;width:100%;aspect-ratio:4/5;min-height:0;overflow:hidden;border-radius:999px 999px 2px 2px;box-shadow:0 24px 50px -24px rgba(var(--shadow),.7)}
+.hero-photo{margin:0;width:100%;aspect-ratio:1;min-height:0;overflow:hidden;border-radius:0;box-shadow:0 24px 50px -24px rgba(var(--shadow),.7)}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .hero-photo.photo-slot{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.55);color:#fff;box-shadow:none}
 .hero-photo.photo-slot span{color:#fff}

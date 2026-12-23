@@ -1,5 +1,9 @@
 <section class="contact-sec" id="epikoinonia" style="background-image:url('{{ root }}assets/img/{{ site.photos.hero }}')">
   <div class="wrap">
+    <div class="contact-lead">
+      <p class="contact-lead-main">{{ data.contact.lead }}</p>
+      <p>{{ data.contact.text }}</p>
+    </div>
     <div class="contact-card">
       <div class="contact-side">
         <h2>Στοιχεία επικοινωνίας</h2>
@@ -18,11 +22,7 @@
       </div>
       <div class="contact-main">
         <h2>Επικοινωνία</h2>
-        <div class="contact-intro">
-          {% for p in data.contact.intro %}
-          <p>{{ p }}</p>
-          {% endfor %}
-        </div>
+        <p class="contact-intro">{{ data.contact.form_intro }}</p>
         {% include "_form.html" %}
       </div>
     </div>
