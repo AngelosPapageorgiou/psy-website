@@ -434,3 +434,8 @@ p{margin:0 0 1.1em}
 .toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,20px);opacity:0;pointer-events:none;
   padding:12px 20px;background:var(--ink);color:#fff;font-size:14.5px;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);transition:opacity .2s,transform .2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- φόντα Αρχικής: κορυφή και «Η θεραπευτική μου προσέγγιση» ---------- */
+.home .hero{background-position:center}
+.home .hero::before{content:none}
+.band-method{background-position:center;background-size:cover;background-repeat:no-repeat}
