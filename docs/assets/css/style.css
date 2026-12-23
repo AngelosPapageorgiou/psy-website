@@ -37,6 +37,8 @@
   --max:1180px;
   --gut:clamp(18px,4vw,40px);
   --pad:clamp(64px,8vw,108px);
+  --read-size:clamp(19px,.4vw + 17.4px,22px);  /* κείμενο ενοτήτων: 19px κινητό, 22px desktop */
+  --read-lh:1.65;
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -65,7 +67,7 @@ p{margin:0 0 1.1em}
 .sec-head{text-align:center;max-width:760px;margin:0 auto 52px}
 .sec-head h2{margin:0}
 .sec-head .rule{margin-bottom:0}
-.sec-sub{margin:22px 0 0;color:var(--muted)}
+.sec-sub{margin:22px 0 0}
 .sec{padding-block:var(--pad)}
 .sec-alt{background:var(--alt)}
 .sec-tight{padding-block:clamp(40px,5vw,64px)}
@@ -79,7 +81,6 @@ p{margin:0 0 1.1em}
 .btn-line:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
 .btn-small{min-height:42px;padding:9px 20px;font-size:12.5px}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.link-more{font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:1.5px solid var(--accent);padding-bottom:3px}
 
 .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;fill:#fff}
 
@@ -161,26 +162,22 @@ p{margin:0 0 1.1em}
 .side-body p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .side-body p:last-child{margin-bottom:0}
 .rule-side{width:40px;margin:56px auto}
-.side-left .side-body p,.side-help .side-body p{text-align:left;hyphens:none;-webkit-hyphens:none}
 @media (max-width:820px){.side{grid-template-columns:minmax(0,1fr);gap:18px}.side-body p{text-align:left}}
 .sec-welcome{padding-top:calc(var(--pad) * .65)}
-.side-left{align-items:first baseline}
-.side-left .side-body p{font-size:clamp(19px,.4vw + 17.4px,22px);line-height:1.65;text-wrap:pretty}
-.side-left + .rule-side{margin-block:44px}
-@media (max-width:820px){.side-left{gap:0}}
+/* κοινό στυλ για το κείμενο κάθε ενότητας της Αρχικής */
+.side-home .side-body p,.sec-sub{font-size:var(--read-size);font-weight:400;line-height:var(--read-lh);color:var(--text);hyphens:none;-webkit-hyphens:none;text-wrap:pretty}
+.side-home{align-items:first baseline}
+.side-home .side-body p{text-align:left}
+.side-home + .rule-side{margin-block:44px}
+@media (max-width:820px){.side-home{gap:0}}
 
-/* ---------- λίγα λόγια ---------- */
-.about-teaser{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center;max-width:1040px}
-.about-text{text-align:center;hyphens:none;-webkit-hyphens:none}
-.about-text .sec-head{margin-bottom:26px}
+/* ---------- φωτογραφίες ---------- */
 .photo{margin:0;overflow:hidden;background:var(--accent-l)}
 .photo img{width:100%;height:100%;object-fit:cover}
 .photo-slot{display:grid;place-items:center;align-content:center;gap:10px;color:var(--accent);
   background:var(--accent-l) repeating-linear-gradient(135deg,transparent 0 16px,rgba(117,88,89,.06) 16px 17px)}
 .slot-ico{width:56px;height:56px;stroke-width:1;opacity:.55}
 .photo-slot span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.photo.round{width:clamp(220px,26vw,320px);aspect-ratio:1;border-radius:50%}
-@media (max-width:820px){.about-teaser{grid-template-columns:minmax(0,1fr);justify-items:center}}
 
 /* ---------- χρωματιστή ζώνη: τρόποι συνεργασίας ---------- */
 .band-accent{position:relative;background:var(--band);color:#fff;padding-block:calc(var(--pad) + 50px)}

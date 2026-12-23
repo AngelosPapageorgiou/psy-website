@@ -8,6 +8,18 @@
 </header>
 {% endmacro %}
 
+{# Ενότητα δύο στηλών της Αρχικής: τίτλος αριστερά, κείμενο δεξιά. Το στυλ του κειμένου ορίζεται στο CSS (.side-home) #}
+{% macro side_section(d) %}
+<div class="side side-home">
+  <div class="side-head">
+    <h2>{{ d.title }}</h2>
+  </div>
+  <div class="side-body">
+    {% for p in d.paragraphs %}<p>{{ p | fill }}</p>{% endfor %}
+  </div>
+</div>
+{% endmacro %}
+
 {# Ζώνη τίτλου για τις εσωτερικές σελίδες #}
 {% macro page_hero(title, lead=None, crumbs=[], root='', site=None) %}
 <section class="page-hero" style="background-image:url('{{ root }}assets/img/{{ site.photos.hero }}')">

@@ -100,7 +100,8 @@ def main():
 
     env.globals["url"] = url
     env.filters["fill"] = lambda s: (s or "").replace("{area}", site["area_phrase"]).replace(
-        "{name}", site["name"]).replace("{role}", site["role"])
+        "{name}", site["name"]).replace("{role}", site["role"]).replace(
+        "{license_no}", site["license"].split("αρ.")[-1].strip())
     env.filters["tojson_ld"] = lambda v: Markup(
         json.dumps(v, ensure_ascii=False, indent=2).replace("</", "<\\/"))
 

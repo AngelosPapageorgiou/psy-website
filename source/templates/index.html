@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import section_head, photo %}
+{% from "_macros.html" import section_head, side_section %}
 {% block body_class %}home{% endblock %}
 {% block head %}
 <script type="application/ld+json">
@@ -38,34 +38,10 @@
 
 <section class="sec sec-welcome">
   <div class="wrap">
-    <div class="side side-left">
-      <div class="side-head">
-        <h2>{{ data.welcome.title }}</h2>
-      </div>
-      <div class="side-body">
-        <p>{{ data.welcome.text }}</p>
-      </div>
-    </div>
-    <span class="rule rule-side" aria-hidden="true"></span>
-    <div class="side side-help">
-      <div class="side-head">
-        <h2>{{ data.help.title }}</h2>
-      </div>
-      <div class="side-body">
-        {% for p in data.help.paragraphs %}<p>{{ p }}</p>{% endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec-alt">
-  <div class="wrap about-teaser">
-    {{ photo(site, root, site.photos.portrait, site.name, 'round') }}
-    <div class="about-text">
-      {{ section_head('Βιογραφικό', data.about.title) }}
-      {% for p in data.about.paragraphs %}<p>{{ p | fill }}</p>{% endfor %}
-      <a class="link-more" href="{{ url('sxetika.html') }}">Διαβάστε το βιογραφικό</a>
-    </div>
+    {% for d in [data.welcome, data.about, data.help] %}
+    {{ side_section(d) }}
+    {% if not loop.last %}<span class="rule rule-side" aria-hidden="true"></span>{% endif %}
+    {% endfor %}
   </div>
 </section>
 
